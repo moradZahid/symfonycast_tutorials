@@ -20,4 +20,10 @@ framework:
         pools:
             #my.dedicated.cache: null
             iss_location_pool:
-                default_lifetime: 60
+                default_lifetime: '%iss_location_cache_ttl%'
+
+when@prod:
+    framework:
+        cache:
+            app: cache.adapter.filesystem
+            
