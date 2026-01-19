@@ -10,6 +10,9 @@ use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Contracts\Cache\CacheInterface;
 use Symfony\Contracts\Cache\ItemInterface;
 use Symfony\Contracts\HttpClient\HttpClientInterface;
+use Symfony\Bridge\Twig\Command\DebugCommand;
+use Symfony\Component\Console\Input\ArrayInput;
+use Symfony\Component\Console\Output\BufferedOutput;
 
 class MainController extends AbstractController
 {
@@ -18,10 +21,16 @@ class MainController extends AbstractController
         StarshipRepository $starshipRepository,
         HttpClientInterface $client,
         CacheInterface $issLocationPool,
+        #[Autowire(service: 'twig.command.debug')]
+        DebugCommand $twigDebugCommand,
         #[Autowire(param: 'iss_location_cache_ttl')]
         $issLocationCacheTtl,
     ): Response
     {
+        $input = new ArrayInput([]);
+        $output = new BufferedOutput();
+        $twigDebugCommand->run($input, $output);
+        dump($output);
         dump($issLocationCacheTtl);
         $ships = $starshipRepository->findAll();
         $myShip = $ships[array_rand($ships)];
