@@ -3,7 +3,7 @@
 namespace App\DataFixtures;
 
 use App\Entity\Starship;
-use App\Model\StarshipStatusEnum;
+use App\Entity\StarshipStatusEnum;
 use Doctrine\Bundle\FixturesBundle\Fixture;
 use Doctrine\Persistence\ObjectManager;
 
@@ -37,7 +37,7 @@ class AppFixtures extends Fixture
         $manager->persist($ship1);
         $manager->persist($ship2);
         $manager->persist($ship3);
-        
+
         $manager->flush();
     }
 }

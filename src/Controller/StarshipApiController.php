@@ -2,6 +2,7 @@
 
 namespace App\Controller;
 
+use App\Entity\Starship;
 use App\Repository\StarshipRepository;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
@@ -19,10 +20,8 @@ class StarshipApiController extends AbstractController
     }
 
     #[Route('/{id<\d+>}', methods: ['GET'])]
-    public function get(int $id, StarshipRepository $repository): Response
+    public function get(Starship $starship): Response
     {
-        $starship = $repository->find($id);
-
         if (!$starship) {
             throw $this->createNotFoundException('Starship not found');
         }

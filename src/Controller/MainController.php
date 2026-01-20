@@ -2,7 +2,9 @@
 
 namespace App\Controller;
 
+use App\Entity\Starship;
 use App\Repository\StarshipRepository;
+use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\HttpFoundation\Response;
@@ -15,7 +17,7 @@ class MainController extends AbstractController
 {
     #[Route('/', name: 'app_homepage')]
     public function homepage(
-        StarshipRepository $starshipRepository,
+        EntityManagerInterface $em,
         #[Autowire(service: 'twig.command.debug')]
         DebugCommand $twigDebugCommand,
         #[Autowire(param: 'iss_location_cache_ttl')]
@@ -27,7 +29,11 @@ class MainController extends AbstractController
         $twigDebugCommand->run($input, $output);
         dump($output);
         dump($issLocationCacheTtl);
-        $ships = $starshipRepository->findAll();
+        $ships = $em->createQueryBuilder()
+            ->select('s')
+            ->from(Starship::class, 's')
+            ->getQuery()
+            ->getResult();
         $myShip = $ships[array_rand($ships)];
 
         return $this->render('main/homepage.html.twig', [
