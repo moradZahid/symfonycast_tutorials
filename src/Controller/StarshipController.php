@@ -12,9 +12,9 @@ use Symfony\Component\Routing\Attribute\Route;
 class StarshipController extends AbstractController
 {
     #[Route('/starships/{id<\d+>}', name: 'app_starship_show')]
-    public function show(int $id, EntityManagerInterface $em): Response
+    public function show(int $id, StarshipRepository $starshipRepository): Response
     {
-        $ship = $em->find(Starship::class, $id);
+        $ship = $starshipRepository->find($id);
         if (!$ship) {
             throw $this->createNotFoundException('Starship not found');
         }
