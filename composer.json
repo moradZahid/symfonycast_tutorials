@@ -7,6 +7,7 @@
         "php": ">=8.2",
         "ext-ctype": "*",
         "ext-iconv": "*",
+        "doctrine/doctrine-bundle": "^2.18",
         "doctrine/doctrine-migrations-bundle": "^3.7",
         "doctrine/orm": "^3.6",
         "php-cs-fixer/shim": "^3.46",
@@ -85,7 +86,7 @@
     },
     "require-dev": {
         "symfony/debug-bundle": "7.0.*",
-        "symfony/maker-bundle": "^1.52",
+        "symfony/maker-bundle": "^1.62",
         "symfony/stopwatch": "7.0.*",
         "symfony/web-profiler-bundle": "7.0.*"
     }
