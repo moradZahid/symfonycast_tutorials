@@ -47,8 +47,7 @@ class ShipCheckInCommand extends Command
                 return Command::FAILURE;
             }
             $io->text(sprintf('Check-in starship: %s', $ship->getName()));
-            $ship->setArrivedAt(new \DateTimeImmutable('now'));
-            $ship->setStatus(StarshipStatusEnum::WAITING);
+            $ship->checkIn();
             $this->em->flush();
         }
 
