@@ -45,7 +45,7 @@ class ShipRemoveCommand extends Command
 
                 return Command::FAILURE;
             }
-            $io->comment(sprintf('Removing the starship %s.', $ship->getName()));
+            $io->text(sprintf('Removing the starship %s.', $ship->getName()));
             $this->em->remove($ship);
             $this->em->flush();
         }

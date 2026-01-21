@@ -2,7 +2,7 @@
 
 namespace App\Twig\Runtime;
 
-
+use Carbon\Carbon;
 use Symfony\Contracts\Cache\CacheInterface;
 use Symfony\Contracts\HttpClient\HttpClientInterface;
 use Twig\Extension\RuntimeExtensionInterface;
@@ -23,5 +23,10 @@ class AppExtensionRuntime implements RuntimeExtensionInterface
             $response = $this->client->request('GET', 'https://api.wheretheiss.at/v1/satellites/25544');
             return $response->toArray();
         });
+    }
+
+    public function ago(\DateTimeInterface $date)
+    {
+        return (new Carbon($date))->diffForHumans();
     }
 }
