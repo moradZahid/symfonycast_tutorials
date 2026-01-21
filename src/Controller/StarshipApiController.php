@@ -19,13 +19,9 @@ class StarshipApiController extends AbstractController
         return $this->json($starships);
     }
 
-    #[Route('/{id<\d+>}', methods: ['GET'])]
+    #[Route('/{slug}', methods: ['GET'])]
     public function get(Starship $starship): Response
     {
-        if (!$starship) {
-            throw $this->createNotFoundException('Starship not found');
-        }
-
         return $this->json($starship);
     }
 }
