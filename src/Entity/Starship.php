@@ -4,6 +4,8 @@ namespace App\Entity;
 
 use App\Entity\StarshipStatusEnum;
 use App\Repository\StarshipRepository;
+use Doctrine\Common\Collections\ArrayCollection;
+use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
 use Gedmo\Mapping\Annotation\Slug;
 use Gedmo\Mapping\Annotation\Timestampable;
@@ -42,6 +44,17 @@ class Starship
     #[ORM\Column(nullable: false)]
     #[Timestampable(on: 'update')]
     private ?\DateTimeImmutable $updatedAt = null;
+
+    /**
+     * @var Collection<int, StarshipPart>
+     */
+    #[ORM\OneToMany(targetEntity: StarshipPart::class, mappedBy: 'starship')]
+    private Collection $parts;
+
+    public function __construct()
+    {
+        $this->parts = new ArrayCollection();
+    }
 
     public function getId(): ?int
     {
@@ -113,6 +126,13 @@ class Starship
         return $this->status->value;
     }
 
+    public function setStatusString($status): static
+    {
+        $this->setStatus(StarshipStatusEnum::from($status));
+
+        return $this;
+    }
+
     public function getStatusImageFilename(): string
     {
         return match ($this->status) {
@@ -162,7 +182,37 @@ class Starship
     {
         $this->arrivedAt = $arrivedAt ?? new \DateTimeImmutable('now');
         $this->status = StarshipStatusEnum::WAITING;
-        
+
+        return $this;
+    }
+
+    /**
+     * @return Collection<int, StarshipPart>
+     */
+    public function getParts(): Collection
+    {
+        return $this->parts;
+    }
+
+    public function addPart(StarshipPart $part): static
+    {
+        if (!$this->parts->contains($part)) {
+            $this->parts->add($part);
+            $part->setStarship($this);
+        }
+
+        return $this;
+    }
+
+    public function removepart(StarshipPart $part): static
+    {
+        if ($this->parts->removeElement($part)) {
+            // set the owning side to null (unless already changed)
+            if ($part->getStarship() === $this) {
+                $part->setStarship(null);
+            }
+        }
+
         return $this;
     }
 }
