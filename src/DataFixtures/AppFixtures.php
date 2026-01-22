@@ -15,7 +15,7 @@ class AppFixtures extends Fixture
     {
         // $product = new Product();
         // $manager->persist($product);
-        StarshipFactory::createOne([
+        $ship = StarshipFactory::createOne([
             'name' => 'USS LeafyCruiser (NCC-0001)',
             'class' => 'Garden',
             'captain' => 'Jean-Luc Pickles',
@@ -37,6 +37,6 @@ class AppFixtures extends Fixture
             'arrivedAt' => new \DateTimeImmutable('-1 month'),
         ]);
         StarshipFactory::createMany(20);
-        StarshipPartFactory::createMany(50);
+        StarshipPartFactory::createMany(100);
     }
 }
