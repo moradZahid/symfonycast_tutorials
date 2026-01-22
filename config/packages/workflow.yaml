@@ -1,0 +1,27 @@
+framework:
+  workflows:
+    starship_status:
+      type: 'state_machine'
+      marking_store:
+        type: 'method'
+        property: 'statusString'
+      supports:
+        - App\Entity\Starship
+      initial_marking: 'completed'
+      places:
+        - 'completed'
+        - 'waiting'
+        - 'in progress'
+      transitions:
+        check_in:
+          from: 'completed'
+          to: 'waiting'
+        go_to_workshop:
+          from: 'waiting'
+          to: 'in progress'
+        go_out_from_workshop:
+          from: 'in progress'
+          to: 'completed'
+        repair_quickly:
+          from: 'waiting'
+          to: 'completed'

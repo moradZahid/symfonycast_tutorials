@@ -113,6 +113,13 @@ class Starship
         return $this->status->value;
     }
 
+    public function setStatusString($status): static
+    {
+        $this->setStatus(StarshipStatusEnum::from($status));
+
+        return $this;
+    }
+
     public function getStatusImageFilename(): string
     {
         return match ($this->status) {
@@ -162,7 +169,7 @@ class Starship
     {
         $this->arrivedAt = $arrivedAt ?? new \DateTimeImmutable('now');
         $this->status = StarshipStatusEnum::WAITING;
-        
+
         return $this;
     }
 }
