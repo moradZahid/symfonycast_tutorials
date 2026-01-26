@@ -4,7 +4,9 @@ namespace App\Repository;
 
 use App\Entity\StarshipPart;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
+use Doctrine\Common\Collections\Criteria;
 use Doctrine\Persistence\ManagerRegistry;
+use phpDocumentor\Reflection\Types\Collection;
 
 /**
  * @extends ServiceEntityRepository<StarshipPart>
@@ -14,6 +16,26 @@ class StarshipPartRepository extends ServiceEntityRepository
     public function __construct(ManagerRegistry $registry)
     {
         parent::__construct($registry, StarshipPart::class);
+    }
+
+    static public function createExpensiveCriteria(): Criteria
+    {
+        return $criteria = Criteria::create()
+            ->andWhere(Criteria::expr()
+                ->gt('price', 50000));
+    }
+
+    /**
+     * @return Collection<int, StarshipPart>
+     */
+    public function getExpensiveParts(int $limit): Collection
+    {
+
+        return $this->createQueryBuilder('s')
+            ->addCriteria(self::createExpensiveCriteria())
+            ->setMaxResults($limit)
+            ->getQuery()
+            ->getResult();
     }
 
     //    /**
