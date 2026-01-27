@@ -33,7 +33,7 @@ class StarshipPartRepository extends ServiceEntityRepository
     public function getExpensiveParts(int $limit): Collection
     {
 
-        return $this->createQueryBuilder('s')
+        return $this->createQueryBuilder('sp')
             ->addCriteria(self::createExpensiveCriteria())
             ->setMaxResults($limit)
             ->getQuery()
@@ -47,7 +47,18 @@ class StarshipPartRepository extends ServiceEntityRepository
         
         return new Pagerfanta(new QueryAdapter($query));
     }
-    
+
+    public function findAllOrderedByPrice(): Pagerfanta
+    {
+        $query = $this->createQueryBuilder('sp')
+            ->innerJoin('sp.starship', 's')
+            ->addSelect('s')
+            ->orderBy('sp.price', 'DESC')
+            ->getQuery();
+
+        return new Pagerfanta(new QueryAdapter($query));
+    }
+
     //    /**
     //     * @return StarshipPart[] Returns an array of StarshipPart objects
     //     */

@@ -16,7 +16,7 @@ final class PartController extends AbstractController
         Request $request,
     ): Response
     {
-        $parts = $starshipPartRepository->findAllWithPagination();
+        $parts = $starshipPartRepository->findAllOrderedByPrice();
         $parts->setMaxPerPage(10)
             ->setCurrentPage($request->query->get('page', 1));
 
