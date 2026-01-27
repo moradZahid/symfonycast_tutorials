@@ -22,5 +22,15 @@
                 </div>
             </div>
         {% endfor %}
+        {% if parts.haveToPaginate %}
+            <div class="flex justify-around mt-3 underline font-semibold">
+                {% if parts.hasPreviousPage %}
+                    <a href="{{path('app_part_index', {page: parts.getPreviousPage})}}">&lt; Previous </a>
+                {% endif %}
+                {% if parts.hasNextPage %}
+                    <a href="{{ path('app_part_index', {page: parts.getNextPage}) }}">Next &gt;</a>
+                {% endif %}
+            </div>
+        {% endif %}
     </div>
 {% endblock %}

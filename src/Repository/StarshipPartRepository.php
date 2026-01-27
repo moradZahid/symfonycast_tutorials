@@ -6,6 +6,8 @@ use App\Entity\StarshipPart;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Common\Collections\Criteria;
 use Doctrine\Persistence\ManagerRegistry;
+use Pagerfanta\Doctrine\ORM\QueryAdapter;
+use Pagerfanta\Pagerfanta;
 use phpDocumentor\Reflection\Types\Collection;
 
 /**
@@ -38,6 +40,14 @@ class StarshipPartRepository extends ServiceEntityRepository
             ->getResult();
     }
 
+    public function findAllWithPagination(): Pagerfanta
+    {
+        $query = $this->createQueryBuilder('s')
+            ->getQuery();
+        
+        return new Pagerfanta(new QueryAdapter($query));
+    }
+    
     //    /**
     //     * @return StarshipPart[] Returns an array of StarshipPart objects
     //     */
