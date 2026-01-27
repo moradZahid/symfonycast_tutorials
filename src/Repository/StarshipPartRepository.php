@@ -48,13 +48,17 @@ class StarshipPartRepository extends ServiceEntityRepository
         return new Pagerfanta(new QueryAdapter($query));
     }
 
-    public function findAllOrderedByPrice(): Pagerfanta
+    public function findAllOrderedByPrice(string $search = ''): Pagerfanta
     {
         $query = $this->createQueryBuilder('sp')
-            ->innerJoin('sp.starship', 's')
-            ->addSelect('s')
             ->orderBy('sp.price', 'DESC')
-            ->getQuery();
+            ->innerJoin('sp.starship', 's')
+            ->addSelect('s');
+        $query = strlen($search) > 0
+            ? $query->andWhere('LOWER(sp.name) LIKE :search OR LOWER(sp.notes) LIKE :search')
+                ->setParameter('search', '%'.strtolower($search).'%')
+            : $query;
+        $query = $query->getQuery();
 
         return new Pagerfanta(new QueryAdapter($query));
     }
