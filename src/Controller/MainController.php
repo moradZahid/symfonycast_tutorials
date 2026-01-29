@@ -16,7 +16,7 @@ class MainController extends AbstractController
         Request $request,
     ): Response
     {
-        $ships = $starshipRepository->findIncomplete();
+        $ships = $starshipRepository->findIncompleteOrderedByDroidCount();
         $ships->setMaxPerPage(5)
             ->setCurrentPage($request->query->get('page', '1'));
         $myShip = $starshipRepository->findMyShip();

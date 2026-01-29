@@ -35,6 +35,20 @@ class StarshipRepository extends ServiceEntityRepository
         return new Pagerfanta(new QueryAdapter($query));
     }
 
+    public function findIncompleteOrderedByDroidCount(): Pagerfanta
+    {
+        $query = $this->createQueryBuilder('s')
+            ->andWhere('s.status != :status')
+            ->addSelect('COUNT(d) AS HIDDEN dCount')
+            ->leftJoin('s.droids', 'd')
+            ->groupBy('s.id')
+            ->orderBy('dCount', 'ASC')
+            ->setParameter('status', StarshipStatusEnum::COMPLETED)
+            ->getQuery();
+        
+        return new Pagerfanta(new QueryAdapter($query));
+    }
+
     /**
      * @return Starship
      */
