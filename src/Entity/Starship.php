@@ -55,15 +55,15 @@ class Starship
     private Collection $parts;
 
     /**
-     * @var Collection<int, Droid>
+     * @var Collection<int, StarshipDroid>
      */
-    #[ORM\ManyToMany(targetEntity: Droid::class, inversedBy: 'starships')]
-    private Collection $droids;
+    #[ORM\OneToMany(targetEntity: StarshipDroid::class, mappedBy: 'starship')]
+    private Collection $starshipDroids;
 
     public function __construct()
     {
         $this->parts = new ArrayCollection();
-        $this->droids = new ArrayCollection();
+        $this->starshipDroids = new ArrayCollection();
     }
 
     public function getId(): ?int
@@ -236,32 +236,39 @@ class Starship
         return $this->parts->matching($criteria);
     }
 
-    /**
-     * @return Collection<int, Droid>
-     */
-    public function getDroids(): Collection
+    public function getDroidNames(): string
     {
-        return $this->droids;
+        return implode(', ', $this->starshipDroids->map(
+            fn ($starshipDroid) => $starshipDroid->getDroid()->getName())->toArray());
     }
 
-    public function addDroid(Droid $droid): static
+    /**
+     * @return Collection<int, StarshipDroid>
+     */
+    public function getStarshipDroids(): Collection
     {
-        if (!$this->droids->contains($droid)) {
-            $this->droids->add($droid);
+        return $this->starshipDroids;
+    }
+
+    public function addStarshipDroid(StarshipDroid $starshipDroid): static
+    {
+        if (!$this->starshipDroids->contains($starshipDroid)) {
+            $this->starshipDroids->add($starshipDroid);
+            $starshipDroid->setStarship($this);
         }
 
         return $this;
     }
 
-    public function removeDroid(Droid $droid): static
+    public function removeStarshipDroid(StarshipDroid $starshipDroid): static
     {
-        $this->droids->removeElement($droid);
+        if ($this->starshipDroids->removeElement($starshipDroid)) {
+            // set the owning side to null (unless already changed)
+            if ($starshipDroid->getStarship() === $this) {
+                $starshipDroid->setStarship(null);
+            }
+        }
 
         return $this;
-    }
-
-    public function getDroidNames(): string
-    {
-        return implode(', ', $this->droids->map(fn(Droid $droid) => $droid->getName())->toArray());
     }
 }

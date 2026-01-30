@@ -22,16 +22,16 @@ class Droid
     private ?string $primaryFunction = null;
 
     /**
-     * @var Collection<int, Starship>
+     * @var Collection<int, StarshipDroid>
      */
-    #[ORM\ManyToMany(targetEntity: Starship::class, mappedBy: 'droids')]
-    private Collection $starships;
+    #[ORM\OneToMany(targetEntity: StarshipDroid::class, mappedBy: 'droid')]
+    private Collection $starshipDroids;
 
     public function __construct()
     {
-        $this->starships = new ArrayCollection();
+        $this->starshipDroids = new ArrayCollection();
     }
-
+    
     public function getId(): ?int
     {
         return $this->id;
@@ -61,28 +61,38 @@ class Droid
         return $this;
     }
 
-    /**
-     * @return Collection<int, Starship>
-     */
     public function getStarships(): Collection
     {
-        return $this->starships;
+        return $this->starshipDroids->map(
+            fn ($starshipDroid) => $starshipDroid->getStarship()
+        );
     }
 
-    public function addStarship(Starship $starship): static
+    /**
+     * @return Collection<int, StarshipDroid>
+     */
+    public function getStarshipDroids(): Collection
     {
-        if (!$this->starships->contains($starship)) {
-            $this->starships->add($starship);
-            $starship->addDroid($this);
+        return $this->starshipDroids;
+    }
+
+    public function addStarshipDroid(StarshipDroid $starshipDroid): static
+    {
+        if (!$this->starshipDroids->contains($starshipDroid)) {
+            $this->starshipDroids->add($starshipDroid);
+            $starshipDroid->setDroid($this);
         }
 
         return $this;
     }
 
-    public function removeStarship(Starship $starship): static
+    public function removeStarshipDroid(StarshipDroid $starshipDroid): static
     {
-        if ($this->starships->removeElement($starship)) {
-            $starship->removeDroid($this);
+        if ($this->starshipDroids->removeElement($starshipDroid)) {
+            // set the owning side to null (unless already changed)
+            if ($starshipDroid->getDroid() === $this) {
+                $starshipDroid->setDroid(null);
+            }
         }
 
         return $this;

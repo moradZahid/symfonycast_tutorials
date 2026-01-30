@@ -39,8 +39,8 @@ class StarshipRepository extends ServiceEntityRepository
     {
         $query = $this->createQueryBuilder('s')
             ->andWhere('s.status != :status')
-            ->addSelect('COUNT(d) AS HIDDEN dCount')
-            ->leftJoin('s.droids', 'd')
+            ->addSelect('COUNT(sd) AS HIDDEN dCount')
+            ->leftJoin('s.starshipDroids', 'sd')
             ->groupBy('s.id')
             ->orderBy('dCount', 'ASC')
             ->setParameter('status', StarshipStatusEnum::COMPLETED)
