@@ -24,7 +24,7 @@ class Droid
     /**
      * @var Collection<int, StarshipDroid>
      */
-    #[ORM\OneToMany(targetEntity: StarshipDroid::class, mappedBy: 'droid')]
+    #[ORM\OneToMany(targetEntity: StarshipDroid::class, mappedBy: 'droid', cascade: ['persist'])]
     private Collection $starshipDroids;
 
     public function __construct()

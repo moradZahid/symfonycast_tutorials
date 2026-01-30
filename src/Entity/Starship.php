@@ -57,7 +57,7 @@ class Starship
     /**
      * @var Collection<int, StarshipDroid>
      */
-    #[ORM\OneToMany(targetEntity: StarshipDroid::class, mappedBy: 'starship')]
+    #[ORM\OneToMany(targetEntity: StarshipDroid::class, mappedBy: 'starship', cascade:['persist'])]
     private Collection $starshipDroids;
 
     public function __construct()
@@ -270,5 +270,34 @@ class Starship
         }
 
         return $this;
+    }
+
+    public function addDroid(Droid $droid): static
+    {
+        if (!$this->getDroids()->contains($droid)) {
+            $this->addStarshipDroid((new StarshipDroid())
+                ->setDroid($droid)
+                ->setStarship($this)
+            );
+        }
+
+        return $this;
+    }
+
+    public function removeDroid(Droid $droid): static
+    {
+        $result = $this->starshipDroids->filter(
+            fn ($starshipDroid) => $starshipDroid->getDroid() == $droid
+        )->toArray();
+        if (count($result) > 0) {
+            $this->starshipDroids->removeElement($result[0]);
+        }
+
+        return $this;
+    }
+
+    public function getDroids(): Collection
+    {
+        return $this->starshipDroids->map(fn ($starshipDroid) => $starshipDroid->getDroid());
     }
 }

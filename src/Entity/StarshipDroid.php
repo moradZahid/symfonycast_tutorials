@@ -14,10 +14,10 @@ class StarshipDroid
     #[ORM\Column]
     private ?int $id = null;
 
-    #[ORM\ManyToOne(inversedBy: 'starshipDroids')]
+    #[ORM\ManyToOne(inversedBy: 'starshipDroids', cascade: ['persist'])]
     private ?Starship $starship = null;
 
-    #[ORM\ManyToOne(inversedBy: 'starshipDroids')]
+    #[ORM\ManyToOne(inversedBy: 'starshipDroids', cascade: ['persist'])]
     private ?Droid $droid = null;
 
     #[ORM\Column]
