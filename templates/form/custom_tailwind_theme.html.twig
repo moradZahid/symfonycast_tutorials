@@ -1,0 +1,9 @@
+{% use "tailwind_2_layout.html.twig" %}
+
+{% block form_label %}
+    {% if label is not same as(false) %}
+        <label {{ block('attributes') }} class="block text-sm font-medium text-white">
+            {{ block('form_label_content') }}
+        </label>
+    {% endif %}
+{% endblock %}

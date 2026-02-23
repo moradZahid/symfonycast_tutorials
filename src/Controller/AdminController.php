@@ -19,7 +19,7 @@ final class AdminController extends AbstractController
     {
         $form = $this->createForm(StarshipPartType::class);
         $form->handleRequest($request);
-        if ($form->isSubmitted()) {
+        if ($form->isSubmitted() && $form->isValid()) {
             $part = $form->getData();
             $entityManager->persist($part);
             $entityManager->flush();
