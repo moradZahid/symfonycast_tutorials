@@ -26,7 +26,11 @@ final class AdminController extends AbstractController
             $this->addFlash('success', sprintf(
                 'The part "%s" was successfully created', $part->getName()
             ));
-
+            $createAndAddNewBtn = $form->get('createAndAddNew');
+            if ($createAndAddNewBtn->isClicked()) {
+                return $this->redirectToRoute('app_admin_starship_part_new');
+            }
+            
             return $this->redirectToRoute('app_part_index');
         }
 

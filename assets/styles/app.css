@@ -6,3 +6,7 @@
 input, textarea, select {
     background-color: inherit;
 }
+
+select option {
+    color: black;
+}
