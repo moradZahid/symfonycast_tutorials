@@ -4,6 +4,8 @@ namespace App\Form;
 
 use App\Entity\Starship;
 use App\Entity\StarshipPart;
+use Doctrine\Common\Collections\Order;
+use Doctrine\ORM\EntityRepository;
 use Symfony\Bridge\Doctrine\Form\Type\EntityType;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\Extension\Core\Type\SubmitType;
@@ -20,9 +22,19 @@ class StarshipPartType extends AbstractType
             ->add('notes')
             ->add('starship', EntityType::class, [
                 'class' => Starship::class,
-                'choice_label' => 'name',
+                'choice_label' => function (Starship $starship) {
+                    return sprintf('%s (by %s)', $starship->getName(), $starship->getCaptain());
+                },
+                'query_builder' => function (EntityRepository $repo) {
+                    return $repo->createQueryBuilder('starship')
+                        ->orderBy('starship.name', Order::Ascending->value);
+                }
             ])
-            ->add('createAndAddNew', SubmitType::class)
+            ->add('createAndAddNew', SubmitType::class, [
+                'attr' => [
+                    'class' => 'text-white bg-blue-700 hover:bg-blue-800 rounded-lg px-5 py-2.5 me-2 mb-2 cursor-pointer',
+                ],
+            ])
         ;
     }
 
