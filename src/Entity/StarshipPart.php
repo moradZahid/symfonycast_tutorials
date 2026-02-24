@@ -6,6 +6,7 @@ use App\Repository\StarshipPartRepository;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 use Gedmo\Timestampable\Traits\TimestampableEntity;
+use Symfony\Component\Validator\Constraints as Assert;
 
 #[ORM\Entity(repositoryClass: StarshipPartRepository::class)]
 class StarshipPart
@@ -18,9 +19,12 @@ class StarshipPart
     private ?int $id = null;
 
     #[ORM\Column(length: 255)]
+    #[Assert\NotBlank(message: 'Every part should have a name.')]
     private ?string $name = null;
 
     #[ORM\Column]
+    #[Assert\NotBlank(message: 'Your forgot to set the price.')]
+    #[Assert\GreaterThan(value: 0, message: 'Starship part cannot be free.')]
     private ?int $price = null;
 
     #[ORM\Column(type: Types::TEXT, nullable: true)]

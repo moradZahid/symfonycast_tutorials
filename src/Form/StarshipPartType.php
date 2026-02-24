@@ -19,14 +19,14 @@ class StarshipPartType extends AbstractType
     {
         $builder
             ->add('name', null, [
-                'constraints' => [
-                    new NotBlank([], 'Every part should have a name.'),
-                ],
+        //        'constraints' => [
+        //            new NotBlank([], 'Every part should have a name.'),
+        //        ],
             ])
             ->add('price', null, [
-                'constraints' => [
-                    new NotBlank([], 'Every part should have a price.'),
-                ],
+        //        'constraints' => [
+        //            new NotBlank([], 'Every part should have a price.'),
+        //        ],
             ])
             ->add('notes')
             ->add('starship', EntityType::class, [
