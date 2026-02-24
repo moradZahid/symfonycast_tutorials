@@ -4,14 +4,23 @@
     {% if label is not same as(false) %}
         <label {{ block('attributes') }} class="block text-sm font-medium text-white">
             {{ block('form_label_content') }}
+            {% if required %}
+                <span class="text-red-400 align-super text-xs ml-1">*</span>
+            {% endif %}
         </label>
     {% endif %}
 {% endblock %}
 
 {% block form_widget_simple %}
     {% if 'hidden' not in block_prefixes %}
+        {% set baseclass = ' w-full text-white px-3 py-2' %}
+        {% if not valid %}
+            {% set borderclass = ' border border-red-700 rounded-md focus:outline-none focus:ring-2 focus:ring-red-700 focus:border-red-700' %}
+        {% else %}
+            {% set borderclass = ' border border-white/30 rounded-md focus:outline-none focus:ring-2 focus:ring-white/40 focus:border-white' %}
+        {% endif %}
         {% set attr = attr|merge({
-            class: (attr.class|default('') ~ ' w-full border border-white/30 bg-black text-white rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-white/40 focus:border-white')|trim
+            class: (attr.class|default('') ~ baseclass ~ borderclass)|trim
         }) %}
         {{ parent() }}
     {% else %}
@@ -21,14 +30,15 @@
 
 {% block textarea_widget %}
     {% set attr = attr|merge({
-        class: (attr.class|default('') ~ ' w-full border border-white/30 bg-black text-white rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-white/40 focus:border-white')|trim
+        class: (attr.class|default('') ~ ' w-full border border-white/30 text-white rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-white/40 focus:border-white')|trim
     }) %}
     {{ parent() }}
 {% endblock %}
 
 {% block choice_widget_collapsed %}
     {% set attr = attr|merge({
-        class: (attr.class|default('') ~ ' w-full border border-white/30 bg-black text-white rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-white/40 focus:border-white')|trim
+        class: (attr.class|default('') ~ ' w-full border border-white/30 text-white rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-white/40 focus:border-white')|trim
     }) %}
     {{ parent() }}
 {% endblock %}
+

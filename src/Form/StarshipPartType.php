@@ -27,6 +27,7 @@ class StarshipPartType extends AbstractType
         //        'constraints' => [
         //            new NotBlank([], 'Every part should have a price.'),
         //        ],
+                'help' => 'We don\'t allow free parts. Set up a price.'
             ])
             ->add('notes')
             ->add('starship', EntityType::class, [
@@ -37,13 +38,14 @@ class StarshipPartType extends AbstractType
                 'query_builder' => function (EntityRepository $repo) {
                     return $repo->createQueryBuilder('starship')
                         ->orderBy('starship.name', Order::Ascending->value);
-                }
+                },
+                'priority' => 10,
             ])
             ->add('createAndAddNew', SubmitType::class, [
                 'validate' => false,
-                'attr' => [
-                    'class' => 'text-white bg-blue-700 hover:bg-blue-800 rounded-lg px-5 py-2.5 me-2 mb-2 cursor-pointer',
-                ],
+            //    'attr' => [
+            //        'class' => 'text-white bg-blue-700 hover:bg-blue-800 rounded-lg px-5 py-2.5 me-2 mb-2 cursor-pointer',
+            //    ],
             ])
         ;
     }
